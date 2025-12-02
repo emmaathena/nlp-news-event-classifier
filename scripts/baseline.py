@@ -90,9 +90,7 @@ def run_baselines(eval_split: str):
     print(f"\nEvaluating baselines on: {eval_split.upper()} set "
           f"({len(eval_df)} examples)")
 
-    # -------------------------
-    # 1. Majority Baseline
-    # -------------------------
+
     print("\n--- 2. MAJORITY BASELINE ---")
 
     majority_label = train_df[target_col].value_counts().idxmax()
@@ -107,9 +105,7 @@ def run_baselines(eval_split: str):
         zero_division=0
     ))
 
-    # -------------------------
-    # 2. Keyword Baseline
-    # -------------------------
+
     print("\n--- 3. KEYWORD BASELINE ---")
 
     keyword_preds = eval_df[text_col].apply(
