@@ -118,21 +118,46 @@ def run_baselines(eval_split: str):
         keyword_preds,
         zero_division=0
     ))
+    # save predictions if evaluated
+    return eval_df, majority_preds, keyword_preds
 
 
 def main():
     parser = argparse.ArgumentParser(
         description="Run baselines on dev or test split."
     )
+    
     parser.add_argument(
-        "split",
+        "--split",
         choices=["dev", "test"],
+        required=True,
         help="Which split to evaluate on."
     )
+    parser.add_argument(
+        
+        # save predictions to memory
+        "--save-preds",
+        action="store_true",
+        help="Save keyword baseline predictions."
+    )
+    
     args = parser.parse_args()
 
-    run_baselines(args.split)
+    # run_baselines(args.split)
 
+    eval_df, majority_preds, keyword_preds = run_baselines(args.split)
+
+    if args.save_preds:
+        import os
+        import pandas as pd
+        os.makedirs("predictions", exist_ok=True)
+        out_path = "predictions/baseline_predictions.csv"
+
+        pd.DataFrame({
+            "pred": keyword_preds
+        }).to_csv(out_path, index=False)
+
+        print(f"\nSaved baseline predictions to {out_path}")
 
 if __name__ == "__main__":
     main()
